@@ -5,9 +5,13 @@
 package main
 
 import (
+	"fmt"
 	"math"
+	"strconv"
+	"strings"
 	"sync"
 )
+
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
 	StudentName    = "Polina"
@@ -48,28 +52,28 @@ func SplitChunks(nums []int, k int) [][]int {
 
 // AI (Claude): prompt "how to merge two sorted slices in Go" Link: https://claude.ai/chat/9a4f596e-d102-4a55-9d76-908bee610120
 func MergeTwo(a, b []int) []int {
-    result := []int{}
-    i := 0
-    j := 0
-    for i < len(a) && j < len(b) {
-        if a[i] <= b[j] {
-            result = append(result, a[i])
-            i++
-        } else {
-            result = append(result, b[j])
-            j++
-        }
-    }
-    for i < len(a) {
-        result = append(result, a[i])
-        i++
-    }
+	result := []int{}
+	i := 0
+	j := 0
+	for i < len(a) && j < len(b) {
+		if a[i] <= b[j] {
+			result = append(result, a[i])
+			i++
+		} else {
+			result = append(result, b[j])
+			j++
+		}
+	}
+	for i < len(a) {
+		result = append(result, a[i])
+		i++
+	}
 
-    for j < len(b) {
-        result = append(result, b[j])
-        j++
-    }
-    return result
+	for j < len(b) {
+		result = append(result, b[j])
+		j++
+	}
+	return result
 }
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
@@ -112,6 +116,18 @@ func ConcurrentSort(nums []int) []int {
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
 func ParseNumbers(text string) ([]int, error) {
-	// TODO
-	return nil, nil
+	result := []int{}
+	lines := strings.Split(text, "\n")
+	for i, line := range lines {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+		number, err := strconv.Atoi(line)
+		if err != nil {
+			return nil, fmt.Errorf("line %d: invalid integer %q", i+1, line)
+		}
+		result = append(result, number)
+	}
+	return result, nil
 }
