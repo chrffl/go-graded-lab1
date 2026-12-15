@@ -1,13 +1,17 @@
-// Name Surname StudentID
-// Resources used: <every AI tool, website and book you used; details in comments where you used them>
+// Polina Pavlova 260ADB159
+// Claude chat for the plan of the practical work: https://claude.ai/chat/9a4f596e-d102-4a55-9d76-908bee610120
+// for the coding practice: https://go.dev/play/
 
 package main
 
+import (
+	"math"
+)
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
-	StudentName    = "Name"
-	StudentSurname = "Surname"
-	StudentID      = "StudentID"
+	StudentName    = "Polina"
+	StudentSurname = "Pavlova"
+	StudentID      = "260ADB159"
 )
 
 // Do not import "sort" or "slices" in this file. Sorting of chunks is done by
@@ -16,8 +20,11 @@ const (
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
 func ChunkCount(n int) int {
-	// TODO
-	return 0
+	k := int(math.Ceil(math.Sqrt(float64(n))))
+	if k < 4 {
+		k = 4
+	}
+	return k
 }
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
